@@ -35,10 +35,10 @@ export default function CheckoutModal({ open, cart, onClose }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[70] grid place-items-end bg-[#25261f]/45 p-0 backdrop-blur-sm md:place-items-center md:p-5" role="dialog" aria-modal="true" aria-label="Checkout">
-      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-[#f7f5ef] shadow-2xl md:max-w-[820px] md:rounded-[28px]">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#20231d]/10 bg-[#f7f5ef]/95 px-5 py-4 backdrop-blur md:px-7">
+      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] bg-white shadow-2xl md:max-w-[820px] md:rounded-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#30342B]/10 bg-white px-5 py-4 md:px-7">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8d4937]">Final step</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C8862B]">Final step</p>
             <h2 className="mt-1 font-serif text-2xl text-[#30342b]">Complete your order</h2>
           </div>
           <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full border border-stone-200" aria-label="Close checkout"><X size={19} /></button>
@@ -52,30 +52,30 @@ export default function CheckoutModal({ open, cart, onClose }) {
                   { value: 'Delivery', icon: MapPin },
                   { value: 'Pickup', icon: Store },
                 ].map(({ value, icon: Icon }) => (
-                  <button type="button" key={value} onClick={() => setMethod(value)} className={`flex h-[72px] items-center gap-3 rounded-2xl border px-4 text-left ${method === value ? 'border-[#8d4937] bg-[#ebe7da] text-[#20231d]' : 'border-[#20231d]/12 text-[#777c70]'}`}>
+                  <button type="button" key={value} onClick={() => setMethod(value)} className={`flex h-[72px] items-center gap-3 rounded-xl border px-4 text-left ${method === value ? 'border-[#C8862B] bg-[#F6F5F2] text-[#30342B]' : 'border-[#30342B]/12 text-[#62675D]'}`}>
                     <Icon size={20} />
                     <div><p className="text-sm font-bold">{value}</p><p className="mt-0.5 text-[11px]">{value === 'Delivery' ? 'At my address' : 'Collect from store'}</p></div>
-                    {method === value && <Check size={15} className="ml-auto text-[#9b3d2f]" />}
+                    {method === value && <Check size={15} className="ml-auto text-[#C8862B]" />}
                   </button>
                 ))}
               </div>
             </fieldset>
             <div className="mt-6 grid gap-4">
               <label className="grid gap-2 text-sm font-bold text-[#30342b]">Your name
-                <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter your name" className="h-12 rounded-xl border border-[#20231d]/12 bg-white px-4 text-sm font-normal outline-none transition focus:border-[#8d4937]" />
+                <input value={name} onChange={(event) => setName(event.target.value)} placeholder="Enter your name" className="h-12 rounded-lg border border-[#30342B]/15 bg-white px-4 text-base font-normal outline-none focus:border-[#C8862B]" />
               </label>
               {method === 'Delivery' && (
                 <label className="grid gap-2 text-sm font-bold text-[#30342b]">Delivery address
-                  <textarea value={address} onChange={(event) => setAddress(event.target.value)} placeholder="House / flat, street, landmark" rows="3" className="resize-none rounded-xl border border-[#20231d]/12 bg-white px-4 py-3 text-sm font-normal outline-none transition focus:border-[#8d4937]" />
+                  <textarea value={address} onChange={(event) => setAddress(event.target.value)} placeholder="House / flat, street, landmark" rows="3" className="resize-none rounded-lg border border-[#30342B]/15 bg-white px-4 py-3 text-base font-normal outline-none focus:border-[#C8862B]" />
                 </label>
               )}
               <label className="grid gap-2 text-sm font-bold text-[#30342b]">Order note <span className="font-normal text-[#85877d]">(optional)</span>
-                <input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Eg. no nuts, less sweet" className="h-12 rounded-xl border border-[#20231d]/12 bg-white px-4 text-sm font-normal outline-none transition focus:border-[#8d4937]" />
+                <input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Eg. no nuts, less sweet" className="h-12 rounded-lg border border-[#30342B]/15 bg-white px-4 text-base font-normal outline-none focus:border-[#C8862B]" />
               </label>
             </div>
             {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">{error}</p>}
           </div>
-          <aside className="border-t border-[#20231d]/10 bg-[#ebe7da] p-5 md:border-l md:border-t-0 md:p-7">
+          <aside className="border-t border-[#30342B]/10 bg-[#F6F5F2] p-5 md:border-l md:border-t-0 md:p-7">
             <p className="mb-4 flex items-center gap-2 text-sm font-bold text-[#30342b]"><ShoppingBag size={17} /> Order summary</p>
             <div className="max-h-48 space-y-3 overflow-y-auto">
               {cart.map((item) => (

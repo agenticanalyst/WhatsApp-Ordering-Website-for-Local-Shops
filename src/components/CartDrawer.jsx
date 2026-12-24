@@ -5,8 +5,8 @@ export default function CartDrawer({ open, cart, onClose, onIncrement, onDecreme
   return (
     <>
       <div onClick={onClose} className={`fixed inset-0 z-50 bg-[#25261f]/35 backdrop-blur-[2px] transition-opacity ${open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'}`} />
-      <aside className={`fixed bottom-0 right-0 top-0 z-[60] flex w-full max-w-md flex-col bg-[#f7f5ef] shadow-2xl transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`} aria-label="Shopping cart" aria-hidden={!open}>
-        <div className="flex h-[72px] items-center justify-between border-b border-[#20231d]/10 px-5">
+      <aside className={`fixed bottom-0 right-0 top-0 z-[60] flex w-full max-w-md flex-col bg-white shadow-2xl transition-transform duration-300 ${open ? 'translate-x-0' : 'translate-x-full'}`} aria-label="Shopping cart" aria-hidden={!open}>
+        <div className="flex h-[72px] items-center justify-between border-b border-[#30342B]/10 px-5">
           <div>
             <p className="font-serif text-2xl text-[#30342b]">Your order</p>
             <p className="text-xs text-[#85877d]">{cart.reduce((sum, item) => sum + item.quantity, 0)} items</p>
@@ -16,10 +16,10 @@ export default function CartDrawer({ open, cart, onClose, onIncrement, onDecreme
         {cart.length === 0 ? (
           <div className="grid flex-1 place-items-center px-8 text-center">
             <div>
-              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#ebe7da] text-[#8d4937]"><ShoppingBag size={28} /></div>
+              <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#F6F5F2] text-[#C8862B]"><ShoppingBag size={28} /></div>
               <h2 className="mt-5 font-serif text-2xl text-[#30342b]">Your basket is empty</h2>
               <p className="mt-2 text-sm text-[#77796f]">Add something fresh from today's menu.</p>
-              <button type="button" onClick={onClose} className="mt-6 rounded-full bg-[#20231d] px-6 py-3 text-sm font-bold text-white">Browse menu</button>
+              <button type="button" onClick={onClose} className="mt-6 rounded-full bg-[#30342B] px-6 py-3 text-sm font-bold text-white">Browse menu</button>
             </div>
           </div>
         ) : (
@@ -46,12 +46,12 @@ export default function CartDrawer({ open, cart, onClose, onIncrement, onDecreme
                 </div>
               ))}
             </div>
-            <div className="border-t border-[#20231d]/10 p-5">
+            <div className="border-t border-[#30342B]/10 p-5">
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-sm text-[#77796f]">Subtotal</span>
                 <span className="font-serif text-2xl text-[#30342b]">₹{subtotal}</span>
               </div>
-              <button type="button" onClick={onCheckout} className="h-14 w-full rounded-full bg-[#20231d] text-sm font-bold text-white transition hover:bg-[#8d4937]">Checkout on WhatsApp</button>
+              <button type="button" onClick={onCheckout} className="h-14 w-full rounded-full bg-[#30342B] text-sm font-bold text-white">Checkout on WhatsApp</button>
             </div>
           </>
         )}
